@@ -1,0 +1,5 @@
+key,n
+casia:detector,4
+celeba:detector,84
+ffhq:detector,146
+ffhq:read_error,2

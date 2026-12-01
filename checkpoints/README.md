@@ -1,35 +1,38 @@
-# Pretrained models
+# Pretrained models and fixed parameters
 
-Place third-party weights as follows. The mapper checkpoint is already in this folder.
+This directory is a placeholder. Large assets are downloaded locally and are not
+committed to the repository.
 
-## Mapper / HSIO (included)
+## Mapper checkpoint
 
-```text
-checkpoints/mapper_best.pth.tar
-```
+- File: `mapper_ep5.pth.tar`
+- SHA-256: `6edca8ca597414c9972b61584184c3755445f1f589bfb9d1ab01a4464a18ea64`
+- Size: 221,525,496 bytes
+- Note: mapper weights are the five-loss SimSwap-trained mapper. The deployed
+  refinement is the Sidecar residual; the training-only recovery refinement
+  module in the checkpoint is not used during deployment.
 
-Contains the trained password-conditioned mapper and the frozen HSIO `seed_proj` (`fpe_init_seed = 0`).
+## HSIO rule table
 
-## HyperSwap generator (download)
+- Files: `rules/rules_src.u16`, `rules/rules_sgn.i8`, `rules/RULES.json`
+- `rules_src.u16` SHA-256: `3cb0127d40011e262e1161c767e11c9920353e39597896deec34c0b991849e27`
+- `rules_sgn.i8` SHA-256: `c6c3030b6a4acb076ff56145eb1f3d1e4abfff0f2138b71ed6b360263b58a7a3`
+- `RULES.json` SHA-256: `17e046b5c3a9c43103410aa60215b13a892f3d6561ebb3e56d467eb9f4e8cc04`
+- Payload SHA-256 (in-memory layout): `5a3c1e09330b9539734eb9688c32d7bc7439e018d03268027921041c6ebf36d8`
+- Pin SHA-256: `5a4fc8de4ee40bb2ae01513a037d7ff9698f14748d09449fb0c38be9181e77ac`
+- The table is a public system parameter. Loading verifies the payload and pin
+  hashes and aborts on mismatch.
 
-```text
-checkpoints/hyperswap/hyperswap_1a_256.onnx
-```
+## HyperSwap generator
 
-```bash
-mkdir -p checkpoints/hyperswap
-wget -O checkpoints/hyperswap/hyperswap_1a_256.onnx \
-  https://huggingface.co/facefusion/models-3.3.0/resolve/main/hyperswap_1a_256.onnx
-```
+- File: `hyperswap/hyperswap_1a_256.onnx`
+- Source: [HyperSwap (FaceFusion Labs)](https://github.com/facefusion/facefusion-labs/tree/master/hyperswap)
+- Not redistributed. Download from the upstream source and place it in
+  `checkpoints/hyperswap/`.
 
-HyperSwap is a third-party model. Follow its license on Hugging Face.
+## ArcFace encoder
 
-## InsightFace buffalo_l (auto-download)
+- File: `arcface_checkpoint.tar` (from the SimSwap repository)
+- Used as the frozen identity encoder. Not redistributed.
 
-On first run, InsightFace writes detection and ArcFace weights to:
-
-```text
-checkpoints/insightface/models/buffalo_l/
-```
-
-You can also copy an existing `buffalo_l` folder there. Requires `insightface>=0.7.3`.
+All third-party models retain their original licenses.

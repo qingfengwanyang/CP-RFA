@@ -1,0 +1,13 @@
+attack,n,accepted,stage,generator_called_on_failure,repeat_of_valid_token_is_allowed
+correct_replay,400,400,"{""accepted_replay_is_allowed"": 400}",0,1
+expired,1,0,"{""expiry"": 1}",0,0
+revoked,1,0,"{""revocation"": 1}",0,0
+same_identity_other_photo,200,0,"{""image_digest"": 200}",0,0
+tampered_digest,400,0,"{""signature"": 400}",0,0
+tampered_signature,400,0,"{""signature"": 400}",0,0
+tampered_tag,400,0,"{""aes_gcm"": 400}",0,0
+truncated,400,0,"{""aes_gcm_or_parse"": 400}",0,0
+wrong_image,400,0,"{""image_digest"": 400}",0,0
+wrong_key,400,0,"{""aes_gcm"": 400}",0,0
+wrong_record,400,0,"{""binding_record"": 400}",0,0
+wrong_token,400,0,"{""context_or_gcm"": 400}",0,0

@@ -22,11 +22,6 @@ _DIM = 512
 _CIPHER = PayloadCipher()
 
 
-def set_payload_cipher(cipher: PayloadCipher) -> None:
-    global _CIPHER
-    _CIPHER = cipher
-
-
 def _crc16(data: bytes) -> str:
     return '%04X' % (zlib.crc32(data) & 0xFFFF)
 

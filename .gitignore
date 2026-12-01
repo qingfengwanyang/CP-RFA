@@ -10,15 +10,30 @@ venv/
 runs/
 results/
 logs/
+*.log
 
-# Third-party weights (download locally; do not commit)
+# Large or third-party assets (download locally; do not commit).
 checkpoints/hyperswap/*.onnx
 checkpoints/insightface/models/
 !checkpoints/insightface/models/.gitkeep
 !checkpoints/hyperswap/.gitkeep
+checkpoints/rules/
+checkpoints/mapper*.pth.tar
+checkpoints/*.pth
+checkpoints/*.pt
 
+# Secrets and per-user credentials (never commit).
+*.pem
+*.key
+ed25519_private*
+ed25519_public*
+*.token
+binding*.json
+*.secret
+.env
+
+# Private face images and evaluation outputs.
 *.jpg
 *.jpeg
 *.png
-*.rec
 !docs/**

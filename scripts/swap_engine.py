@@ -40,9 +40,8 @@ def create_swap_engine(
     if backend == 'simswap':
         from scripts.simswap_engine import SimSwapEngine
         if simswap_root is None:
-            simswap_root = os.environ.get('SIMSWAP_ROOT', '')
-        if not simswap_root:
-            raise ValueError('Set SIMSWAP_ROOT for backend=simswap')
+            simswap_root = os.environ.get(
+                'SIMSWAP_ROOT', '/mnt/data/yc_projects/SimSwap-main')
         return SimSwapEngine(
             simswap_root,
             crop_size=crop_size,
@@ -59,7 +58,8 @@ def create_swap_engine(
                 osp.join(ROOT, 'checkpoints', 'insightface'),
             )
         if simswap_root is None:
-            simswap_root = os.environ.get('SIMSWAP_ROOT', '')
+            simswap_root = os.environ.get(
+                'SIMSWAP_ROOT', '/mnt/data/yc_projects/SimSwap-main')
         native_crop = crop_size if crop_size >= 256 else 256
         return HyperSwapEngine(
             model_path=hyperswap_model,

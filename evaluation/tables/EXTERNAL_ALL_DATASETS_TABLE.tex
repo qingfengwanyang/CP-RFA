@@ -1,0 +1,45 @@
+% Auto-generated; identity evaluators differ for FIT (see footnote).
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{External methods on the four evaluation sets. P1 LFW uses 400 images; CASIA-WebFace, CelebA-HQ and FFHQ use their formal 1000-image lists.}
+\label{tab:external-all}
+\begin{tabular}{llccccccc}
+\toprule
+Dataset & Method & $n$ & Anon ID$\downarrow$ & Rec ID$\uparrow$ & Anon LPIPS$\downarrow$ & Rec LPIPS$\downarrow$ & Rec PSNR$\uparrow$ & Rec SSIM$\uparrow$ \\
+\midrule
+LFW & CP-RFA & 400 & 0.1468 & 0.9522 & 0.0766 & 0.0366 & 39.2468 & 0.9751 \\
+LFW & RiDDLE & 400 & 0.0244 & 0.2447 & 0.4018 & 0.3873 & 18.0609 & 0.6366 \\
+LFW & G$^2$Face & 400 & 0.1286 & 0.5697 & 0.1015 & 0.1214 & 27.7005 & 0.8890 \\
+LFW & iFADIT & 400 & 0.0814 & 0.0920 & 0.3987 & 0.3958 & 15.3758 & 0.6132 \\
+LFW & FIT$^\dagger$ & 400 & 0.7138 & 0.7221 & 0.0542 & 0.0789 & 24.0468 & 0.9197 \\
+LFW & CIAGAN & 390 & 0.1047 & -- & 0.4318 & -- & -- & -- \\
+LFW & DeepPrivacy2 & 400 & 0.1480 & -- & 0.1432 & -- & -- & -- \\
+\midrule
+CASIA-WebFace & CP-RFA & 996 & 0.1311 & 0.9389 & 0.0663 & 0.0301 & 37.9978 & 0.9741 \\
+CASIA-WebFace & RiDDLE & 996 & 0.0368 & 0.2714 & 0.3598 & 0.3458 & 17.6853 & 0.6055 \\
+CASIA-WebFace & G$^2$Face & 996 & 0.0981 & 0.5473 & 0.0883 & 0.1013 & 27.2559 & 0.8835 \\
+CASIA-WebFace & iFADIT & 996 & 0.1083 & 0.1240 & 0.3486 & 0.3501 & 15.2019 & 0.5939 \\
+CASIA-WebFace & FIT$^\dagger$ & 1000 & 0.6356 & 0.6736 & 0.0845 & 0.1228 & 21.8644 & 0.8865 \\
+CASIA-WebFace & CIAGAN & 921 & 0.0947 & -- & 0.4473 & -- & -- & -- \\
+CASIA-WebFace & DeepPrivacy2 & 996 & 0.1573 & -- & 0.1403 & -- & -- & -- \\
+\midrule
+CelebA-HQ & CP-RFA & 916 & 0.1098 & 0.9332 & 0.0517 & 0.0250 & 34.2322 & 0.9574 \\
+CelebA-HQ & RiDDLE & 916 & 0.0333 & 0.2889 & 0.3204 & 0.3064 & 17.2165 & 0.5177 \\
+CelebA-HQ & G$^2$Face & 916 & 0.0667 & 0.6648 & 0.0549 & 0.0516 & 27.3531 & 0.8809 \\
+CelebA-HQ & iFADIT & 916 & 0.1223 & 0.1428 & 0.2934 & 0.3019 & 15.2708 & 0.5163 \\
+CelebA-HQ & FIT$^\dagger$ & 1000 & 0.5881 & 0.6465 & 0.0739 & 0.1042 & 22.0734 & 0.8839 \\
+CelebA-HQ & CIAGAN & 896 & 0.0784 & -- & 0.5142 & -- & -- & -- \\
+CelebA-HQ & DeepPrivacy2 & 916 & 0.1382 & -- & 0.1525 & -- & -- & -- \\
+\midrule
+FFHQ & CP-RFA & 852 & 0.1295 & 0.9294 & 0.0552 & 0.0270 & 34.0424 & 0.9489 \\
+FFHQ & RiDDLE & 852 & 0.0453 & 0.3531 & 0.3481 & 0.3326 & 17.0052 & 0.4989 \\
+FFHQ & G$^2$Face & 852 & 0.0930 & 0.6928 & 0.0569 & 0.0532 & 27.1646 & 0.8752 \\
+FFHQ & iFADIT & 852 & 0.1461 & 0.1718 & 0.2742 & 0.2784 & 15.8878 & 0.5688 \\
+FFHQ & FIT$^\dagger$ & 998 & 0.5400 & 0.5656 & 0.0842 & 0.1234 & 21.1959 & 0.8641 \\
+FFHQ & CIAGAN & 838 & 0.0885 & -- & 0.5494 & -- & -- & -- \\
+FFHQ & DeepPrivacy2 & 852 & 0.1900 & -- & 0.1685 & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Successful-image means; failed samples are excluded, not zero-filled. $\dagger$FIT identity is its native Sphere20a metric and is not directly comparable with the SimSwap ArcFace identity used for other rows. All image metrics use a 256$\times$256 canvas; non-FIT external methods use the frozen CP-RFA aligned crop.
+\end{table*}

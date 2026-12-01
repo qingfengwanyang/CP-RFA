@@ -33,20 +33,17 @@ class FormatPreservingEncryptor(nn.Module):
     两种操作都严格保L2范数，加密后的身份仍在SphereFace特征空间的合理范围内。
     """
     
-    def __init__(self, identity_dim=512, password_dim=16, num_rounds=4,
-                 init_seed=0):
+    def __init__(self, identity_dim=512, password_dim=16, num_rounds=4):
         """
         参数:
             identity_dim: 身份特征维度 (512)
             password_dim: 密码维度 (16)
             num_rounds: 加密轮数 (4轮足够: 2^4=16种操作组合)
-            init_seed: 冻结 seed_proj 的确定性初始化（跨进程可复现）
         """
         super().__init__()
         self.identity_dim = identity_dim
         self.password_dim = password_dim
         self.num_rounds = num_rounds
-        self.init_seed = int(init_seed)
         
         # 密码 → Logistic映射初始种子
         # 用简单线性层将密码映射到(0,1)区间作为Logistic初值
@@ -54,12 +51,11 @@ class FormatPreservingEncryptor(nn.Module):
             nn.Linear(password_dim, 64),
             nn.Tanh(),  # 输出[-1,1]
         )
-        # 独立 Generator，避免被 mapper / 全局 RNG 打乱
-        g = torch.Generator(device='cpu')
-        g.manual_seed(self.init_seed)
+        # 不需要训练！用固定随机初始化即可
+        # 但为了确定性（同密码→同结果），参数必须固定
         for m in self.seed_proj:
             if isinstance(m, nn.Linear):
-                m.weight.data.normal_(mean=0.0, std=0.5, generator=g)
+                nn.init.normal_(m.weight, mean=0, std=0.5)
                 nn.init.zeros_(m.bias)
         # 冻结参数！密码→种子的映射必须是确定性的
         for p in self.seed_proj.parameters():

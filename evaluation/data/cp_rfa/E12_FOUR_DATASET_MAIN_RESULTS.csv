@@ -1,0 +1,5 @@
+dataset,status,n_ok,n_fail,psnr_rec_mean_image_level,anon_arc_mean_image_level,second_pass_detect_failures,note
+casia,COMPLETE,996,4,37.997784189282726,0.13109967960086624,801,means are partial until status is COMPLETE; identity is not set to 0 when the second detection fails
+celeba,COMPLETE,916,84,34.23217324381045,0.10982658117098251,835,means are partial until status is COMPLETE; identity is not set to 0 when the second detection fails
+ffhq,COMPLETE,852,148,34.042427239641455,0.1295128423445029,723,means are partial until status is COMPLETE; identity is not set to 0 when the second detection fails
+LFW_P1,COMPLETE,400,,39.24683858900267,0.14678447406402348,,"identity-level mean, not an image-level mean"

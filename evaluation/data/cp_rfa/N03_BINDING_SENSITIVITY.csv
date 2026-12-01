@@ -1,0 +1,19 @@
+method,budget,n,n_fit_if_binding_added_to_recorded_bytes,note
+jpeg_original,4096,80,0,post-hoc; quality was chosen without the binding record
+jpeg_original,8192,80,3,post-hoc; quality was chosen without the binding record
+jpeg_original,16384,80,62,post-hoc; quality was chosen without the binding record
+jpeg_original,24576,80,80,post-hoc; quality was chosen without the binding record
+jpeg_original,32768,80,80,post-hoc; quality was chosen without the binding record
+jpeg_original,65536,80,80,post-hoc; quality was chosen without the binding record
+residual_on_anon,4096,80,0,post-hoc; quality was chosen without the binding record
+residual_on_anon,8192,80,0,post-hoc; quality was chosen without the binding record
+residual_on_anon,16384,80,80,post-hoc; quality was chosen without the binding record
+residual_on_anon,24576,80,80,post-hoc; quality was chosen without the binding record
+residual_on_anon,32768,80,80,post-hoc; quality was chosen without the binding record
+residual_on_anon,65536,80,80,post-hoc; quality was chosen without the binding record
+webp_original,4096,80,0,post-hoc; quality was chosen without the binding record
+webp_original,8192,80,47,post-hoc; quality was chosen without the binding record
+webp_original,16384,80,79,post-hoc; quality was chosen without the binding record
+webp_original,24576,80,80,post-hoc; quality was chosen without the binding record
+webp_original,32768,80,80,post-hoc; quality was chosen without the binding record
+webp_original,65536,80,80,post-hoc; quality was chosen without the binding record

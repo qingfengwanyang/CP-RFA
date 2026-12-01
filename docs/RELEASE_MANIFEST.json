@@ -1,0 +1,83 @@
+{
+  "status": "release-candidate (code migration in progress)",
+  "protocol": "cprfa-k1v3-1",
+  "rule_version": "k1-hsio-cuda-pin20261123-v1",
+  "paper_title": "CP-RFA: Chaos-driven key-controlled reversible face anonymization",
+  "code_availability": "https://github.com/qingfengwanyang/CP-RFA",
+  "rule_table": {
+    "entry_count": 65536,
+    "distinct_composite_rules": 61286,
+    "dim": 512,
+    "rounds": 4,
+    "size_mib": 96,
+    "payload_sha256": "5a3c1e09330b9539734eb9688c32d7bc7439e018d03268027921041c6ebf36d8",
+    "pin_sha256": "5a4fc8de4ee40bb2ae01513a037d7ff9698f14748d09449fb0c38be9181e77ac",
+    "files": {
+      "RULES.json": {"sha256": "17e046b5c3a9c43103410aa60215b13a892f3d6561ebb3e56d467eb9f4e8cc04", "bytes": 486},
+      "rules_src.u16": {"sha256": "3cb0127d40011e262e1161c767e11c9920353e39597896deec34c0b991849e27", "bytes": 67108864},
+      "rules_sgn.i8": {"sha256": "c6c3030b6a4acb076ff56145eb1f3d1e4abfff0f2138b71ed6b360263b58a7a3", "bytes": 33554432}
+    }
+  },
+  "models": {
+    "mapper_checkpoint": {
+      "file": "mapper_ep5.pth.tar",
+      "sha256": "6edca8ca597414c9972b61584184c3755445f1f589bfb9d1ab01a4464a18ea64",
+      "bytes": 221525496,
+      "alpha_deployed": 0.3283,
+      "note": "five-loss SimSwap-trained mapper; deployment refinement is Sidecar, not the training-only RRM head"
+    },
+    "hyperswap_generator": {
+      "file": "hyperswap_1a_256.onnx",
+      "sha256": "c0e98a8a03a238f461ed3d2570e426b49f46745ee400854a60dceeb70c246add",
+      "format": "onnx",
+      "source": "https://github.com/facefusion/facefusion-labs/tree/master/hyperswap",
+      "redistributed": false
+    },
+    "identity_encoder": {
+      "name": "SimSwap ArcFace",
+      "file": "arcface_checkpoint.tar",
+      "redistributed": false
+    },
+    "registrar_public_key": {
+      "public_key_sha256": "6ad244fbd954804180844c9d89cae7eb11c1e76369c4297a6ab324543efbddec",
+      "note": "trusted public key provisioned to the recovery party; the signing private key is never published"
+    }
+  },
+  "security": {
+    "kdf": "HKDF-SHA256",
+    "aead": "AES-256-GCM",
+    "signature": "Ed25519",
+    "digest": "SHA-256",
+    "control_context": "cprfa-k1-control-v1",
+    "token_context": "cprfa-k1-token-v1"
+  },
+  "training": {
+    "backbone": "SimSwap (differentiable)",
+    "optimized_stage1": ["mapper", "last 3 generator bottleneck blocks"],
+    "batch_size": 4,
+    "epochs": 3,
+    "max_steps_per_epoch": 1500,
+    "lr_mapper": 2e-4,
+    "lr_generator": 5e-5,
+    "adam_betas": [0.5, 0.999],
+    "grad_clip": 5,
+    "loss_weights": [4, 6, 8, 6, 2],
+    "diversity_margin": 0.35,
+    "alpha_init": 0.15,
+    "train_control_values": [-0.5, 0.5],
+    "deploy_control_values": [-1, 1]
+  },
+  "results": {
+    "lfw": {
+      "images": 400,
+      "identities": 200,
+      "anon_arcface": 0.1468,
+      "rec_arcface": 0.9522,
+      "rec_psnr_db": 39.25,
+      "rec_ssim": 0.9751
+    },
+    "completion": {"casia": 996, "lfw": 400, "celeba": 916, "ffhq": 852},
+    "common_subsets": {"casia": 921, "lfw": 390, "celeba": 896, "ffhq": 838},
+    "credential_bytes_avg": 21522
+  }
+}

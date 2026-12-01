@@ -1,0 +1,16 @@
+n,rank1,rank5,genuine_mean,impostor_mean,protocol,recognizer,split,chance_rank1,status
+400.0,0.125,0.245,0.1467844843864441,0.0185387954115867,anon_to_own_original,arc,same_image,0.0025,
+400.0,0.0625,0.1825,0.2377538830041885,0.0252534262835979,anon_to_own_original,face,same_image,0.0025,
+400.0,0.1125,0.245,0.0860116183757782,0.0082607865333557,anon_to_own_original,engine,same_image,0.0025,
+200.0,0.035,0.145,0.0820773988962173,0.0171293020248413,anon_photo1_to_original_photo0,arc,cross_photo,0.005,
+200.0,0.045,0.14,0.1914820522069931,0.0252979584038257,anon_photo1_to_original_photo0,face,cross_photo,0.005,
+200.0,0.11,0.21,0.0620301775634288,0.0080560958012938,anon_photo1_to_original_photo0,engine,cross_photo,0.005,
+200.0,0.85,0.895,,,rec0_photo1_to_original_photo0,arc,cross_photo,0.005,measured_rank_only
+200.0,0.845,0.905,,,rec0_photo1_to_original_photo0,face,cross_photo,0.005,measured_rank_only
+200.0,0.895,0.905,0.4916350543498993,0.0122569510713219,rec0_photo1_to_original_photo0,engine,cross_photo,0.005,
+200.0,0.93,0.95,0.5776934623718262,0.0151626113802194,rec_photo1_to_original_photo0,arc,cross_photo,0.005,
+200.0,0.93,0.945,0.7462365627288818,0.037038829177618,rec_photo1_to_original_photo0,face,cross_photo,0.005,
+200.0,0.945,0.945,0.5964527130126953,0.0113653261214494,rec_photo1_to_original_photo0,engine,cross_photo,0.005,
+200.0,0.065,0.16,0.1941006034612655,0.0912757292389869,anon_photo1_to_anon_photo0,arc,cross_photo,0.005,
+200.0,0.06,0.155,0.2763696610927582,0.1163015142083168,anon_photo1_to_anon_photo0,face,cross_photo,0.005,
+200.0,0.11,0.21,0.1865257322788238,0.0775062963366508,anon_photo1_to_anon_photo0,engine,cross_photo,0.005,
