@@ -1,0 +1,48 @@
+% Ready-to-adapt captions. Labels preserve the existing fig:anon/fig:rec.
+% Add citation commands appropriate to the target manuscript.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3.pdf}
+\caption{Qualitative anonymization comparison across the four evaluation
+datasets. Each row is one dataset, and columns from left to right are the
+original, FIT, RiDDLE, G$^2$Face, iFADIT, CIAGAN, DeepPrivacy2 and CP-RFA.
+The same fixed original samples are used in Fig.~\ref{fig:rec}. All methods
+except FIT use the frozen CP-RFA $256\times256$ aligned crop; FIT uses its
+native crop. No post-processing is applied.}
+\label{fig:anon}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4.pdf}
+\caption{Qualitative authorized-recovery comparison on the same fixed samples
+as Fig.~\ref{fig:anon}. FIT, RiDDLE, G$^2$Face and iFADIT show their recovered
+outputs. The last two columns show CP-RFA before Sidecar compensation
+(Initial) and after full recovery. CIAGAN and DeepPrivacy2 are irreversible
+and therefore excluded.}
+\label{fig:rec}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig5.pdf}
+\caption{Effect of the Sidecar residual grid. The green solid line is recovery
+PSNR (left axis); the orange dashed line is the Sidecar payload size (right
+axis). The $64\times64$ grid is the deployed default. The right axis reports
+the Sidecar payload only, not a complete token or binding record.}
+\label{fig:sidecar-grid}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig6.pdf}
+\caption{Anonymity--recovery operating points on the paired common subsets.
+The horizontal axis is anonymous ArcFace cosine (lower is more anonymous), and
+the vertical axis is recovered ArcFace cosine (higher is better). LFW uses an
+identity-level mean and identity-cluster bootstrap over 199 identities and 390
+images; the other datasets use image-level means and bootstrap intervals. Error
+bars are 95\% confidence intervals. FIT uses a different identity evaluator;
+CIAGAN and DeepPrivacy2 have no recovery stage, so they are not plotted.}
+\label{fig:tradeoff}
+\end{figure*}

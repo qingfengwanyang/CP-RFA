@@ -1,0 +1,21 @@
+% Auto-generated; identity evaluators differ for FIT (see footnote).
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{External methods on the frozen P1 LFW set (400 planned images).}
+\label{tab:external-lfw}
+\begin{tabular}{llccccccc}
+\toprule
+Dataset & Method & $n$ & Anon ID$\downarrow$ & Rec ID$\uparrow$ & Anon LPIPS$\downarrow$ & Rec LPIPS$\downarrow$ & Rec PSNR$\uparrow$ & Rec SSIM$\uparrow$ \\
+\midrule
+LFW & CP-RFA & 400 & 0.1468 & 0.9522 & 0.0766 & 0.0366 & 39.2468 & 0.9751 \\
+LFW & RiDDLE & 400 & 0.0244 & 0.2447 & 0.4018 & 0.3873 & 18.0609 & 0.6366 \\
+LFW & G$^2$Face & 400 & 0.1286 & 0.5697 & 0.1015 & 0.1214 & 27.7005 & 0.8890 \\
+LFW & iFADIT & 400 & 0.0814 & 0.0920 & 0.3987 & 0.3958 & 15.3758 & 0.6132 \\
+LFW & FIT$^\dagger$ & 400 & 0.7138 & 0.7221 & 0.0542 & 0.0789 & 24.0468 & 0.9197 \\
+LFW & CIAGAN & 390 & 0.1047 & -- & 0.4318 & -- & -- & -- \\
+LFW & DeepPrivacy2 & 400 & 0.1480 & -- & 0.1432 & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Successful-image means; failed samples are excluded, not zero-filled. $\dagger$FIT identity is its native Sphere20a metric and is not directly comparable with the SimSwap ArcFace identity used for other rows. All image metrics use a 256$\times$256 canvas; non-FIT external methods use the frozen CP-RFA aligned crop.
+\end{table*}

@@ -1,0 +1,97 @@
+% Supplementary tables generated from frozen JSON summaries.
+\begin{table}[t]
+\centering
+\small
+\caption{Pose absolute error on 400 P1 pairs, in degrees.}
+\label{tab:pose}
+\begin{tabular}{lcccc}
+\toprule
+Stage & Yaw & Pitch & Roll & Paired \\
+\midrule
+anon & 1.27$\pm$3.93 & 1.39$\pm$1.53 & 0.65$\pm$0.75 & 400/400 \\
+rec0 & 1.50$\pm$4.10 & 1.63$\pm$1.67 & 0.71$\pm$1.04 & 400/400 \\
+rec & 0.75$\pm$1.67 & 0.78$\pm$0.78 & 0.39$\pm$0.69 & 400/400 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Expression preservation on 400 P1 pairs.}
+\label{tab:expression}
+\begin{tabular}{lccc}
+\toprule
+Stage & Feature cosine & Emotion agreement & Paired \\
+\midrule
+anon & 0.6992 & 0.5825 & 400/400 \\
+rec0 & 0.8130 & 0.6250 & 400/400 \\
+rec & 0.9613 & 0.8425 & 400/400 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{AdaFace IR50 MS1MV2 identity preservation on P1.}
+\label{tab:adaface}
+\begin{tabular}{lccc}
+\toprule
+Stage & Cosine & Same-image R1 & Cross-photo R1 \\
+\midrule
+anon & 0.1118$\pm$0.0878 & 0.1800 & 0.0700 \\
+rec0 & 0.7541$\pm$0.1428 & 0.9775 & 0.8850 \\
+rec & 0.9623$\pm$0.0203 & 1.0000 & 0.9400 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{BiSeNet regional fidelity on the frozen P1 canvas.}
+\label{tab:bisenet}
+\begin{tabular}{lcccc}
+\toprule
+Stage & Face PSNR & Non-face PSNR & Boundary PSNR & Valid \\
+\midrule
+anon & 26.79 & 47.45 & 38.28 & 400/400 \\
+rec0 & 27.78 & 43.50 & 36.03 & 400/400 \\
+rec & 38.03 & 48.41 & 42.96 & 400/400 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Face mask predicted on each original with the official BiSeNet-19 weight and held fixed across stages. Boundary is a 5-pixel dilation-XOR-erosion band. Non-face has 399 valid cases because one mask covered the full image.
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{FID and KID on 400 P1 images. The estimate is unstable at this sample size.}
+\label{tab:fidkid}
+\begin{tabular}{lccc}
+\toprule
+Stage & FID & KID mean & KID std \\
+\midrule
+anon & 18.595 & -0.006468 & 0.018589 \\
+rec0 & 22.903 & -0.000102 & 0.022944 \\
+rec & 16.948 & 0.005266 & 0.025078 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{YuNet recheck of the 236 original detection failures. The original CP-RFA completion rate remains 3164/3400.}
+\label{tab:yunet-review}
+\begin{tabular}{lccccc}
+\toprule
+Dataset & Reviewed & Read OK & Detected & Not detected & Read errors \\
+\midrule
+casia & 4 & 4 & 2 & 2 & 0 \\
+celeba & 84 & 84 & 78 & 6 & 0 \\
+ffhq & 148 & 146 & 116 & 30 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}

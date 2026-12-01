@@ -1,17 +1,13 @@
-"""CP-RFA: password-controlled reversible face anonymization."""
+"""ChaosSimSwap v4: password-gated face anonymization + sidecar recovery."""
 
 from models.chaos_simswap_pipeline import (
     ChaosSimSwapConfig,
     ChaosSimSwapPipeline,
-    CPRFAConfig,
-    CPRFAPipeline,
     RegisterResult,
     RecoverResult,
 )
 
 __all__ = [
-    'CPRFAConfig',
-    'CPRFAPipeline',
     'ChaosSimSwapConfig',
     'ChaosSimSwapPipeline',
     'RegisterResult',

@@ -1,0 +1,17 @@
+{
+  "landmark_images": 454590,
+  "landmark_identities": 10574,
+  "min_test_id": 8456,
+  "test_end_id": 9515,
+  "train_identity_rule": "label < min_test_id",
+  "train_images": 393249,
+  "train_identities": 8456,
+  "val_casia_n": 1000,
+  "val_found_in_landmark": 1000,
+  "val_path_also_in_train_split": 0,
+  "val_label_in_train_id_set": 0,
+  "val_missing_from_landmark": 0,
+  "val_label_min": 9515,
+  "val_label_max": 10573,
+  "note": "File-level check only. LFW/CelebA/FFHQ names are not in this numeric CASIA index, so identity-level overlap with those sets is not established."
+}

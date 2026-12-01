@@ -1,9 +1,20 @@
-torch>=1.9
-torchvision>=0.10
-opencv-python>=4.5
-numpy>=1.19
-Pillow>=8.0
-tqdm>=4.60
-insightface>=0.7.3
-onnxruntime-gpu>=1.16.0; platform_system != "Darwin"
-onnxruntime>=1.16.0
+# CP-RFA (K1+V3) runtime dependencies.
+# Pinned to the verified formal environment (Python 3.11.3 / CUDA 11.7).
+# Do NOT install both onnxruntime and onnxruntime-gpu in the same environment.
+
+torch==2.0.1+cu117
+torchvision==0.15.2+cu117
+numpy==1.26.4
+opencv-python==4.7.0.72
+Pillow==9.5.0
+tqdm==4.65.0
+insightface==2.1
+cryptography==50.0.2
+onnx==1.23.2
+scipy==1.17.1
+
+# CPU inference (used by the verified formal runs; HyperSwap ONNX ran on CPU):
+onnxruntime==1.16.3
+
+# GPU inference: uncomment the CUDA provider build INSTEAD of onnxruntime.
+# onnxruntime-gpu==1.16.3

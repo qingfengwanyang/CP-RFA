@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-11-26T09:40:41",
+  "success_rows": 28,
+  "common_rows": 28,
+  "common_n": {
+    "lfw": 390,
+    "casia": 921,
+    "celeba": 896,
+    "ffhq": 838
+  },
+  "completed_runs": 28,
+  "planned_runs": 28
+}

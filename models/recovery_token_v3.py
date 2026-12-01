@@ -2,9 +2,8 @@
 """
 Recovery Token v3：v2 payload + anon-image binding digest.
 
-格式：CPRFA-1|<image_id>|<base64 ciphertext>|<CRC16>
+格式：FIT-CHAOS-3|<image_id>|<base64 ciphertext>|<CRC16>
 明文：SHA256(anon_crop) || int16[512] z_enc || sidecar_bytes
-兼容旧线格式 FIT-CHAOS-3。
 """
 
 import base64
@@ -25,15 +24,8 @@ from models.recovery_token_v2 import (
     unpack_recovery_token_v2,
 )
 
-MAGIC = 'CPRFA-1'
-MAGIC_ALIASES = (MAGIC, 'FIT-CHAOS-3')
+MAGIC = 'FIT-CHAOS-3'
 _CIPHER = PayloadCipher()
-
-
-def set_payload_cipher(cipher: PayloadCipher) -> None:
-    """Share the pipeline HSIO module so token XOR uses the same keystream."""
-    global _CIPHER
-    _CIPHER = cipher
 
 
 def _pack_plain_v3(bind_digest: bytes, z_enc: torch.Tensor, sidecar: SidecarData) -> bytes:
@@ -66,8 +58,8 @@ def pack_recovery_token_v3(image_id: str, z_enc: torch.Tensor, sidecar: SidecarD
 def unpack_recovery_token_v3(token: str, password: torch.Tensor):
     """返回 (image_id, z_enc, sidecar, bind_digest)。"""
     parts = token.strip().split('|')
-    if len(parts) != 4 or parts[0] not in MAGIC_ALIASES:
-        raise ValueError('invalid AnonBind token: %s' % token[:48])
+    if len(parts) != 4 or parts[0] != MAGIC:
+        raise ValueError('invalid v3 token: %s' % token[:48])
     image_id, b64, crc = parts[1], parts[2], parts[3]
     pad = '=' * ((4 - len(b64) % 4) % 4)
     cipher = base64.urlsafe_b64decode(b64 + pad)
@@ -81,5 +73,4 @@ def unpack_recovery_token_v3(token: str, password: torch.Tensor):
 
 
 def is_v3_token(token: str) -> bool:
-    head = token.strip().split('|', 1)[0]
-    return head in MAGIC_ALIASES
+    return token.strip().startswith(MAGIC + '|')

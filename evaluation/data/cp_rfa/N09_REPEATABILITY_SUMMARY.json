@@ -1,0 +1,22 @@
+{
+  "e10_reused": {
+    "r1_success": 10000,
+    "r1_max_abs": 0.0,
+    "unique_salts": 10000,
+    "unique_nonces": 10000,
+    "unique_control_codes_in_r1": 9227,
+    "r5_wrong_key_accepts": 0,
+    "r5_upper_95_rule_of_three": 0.0003,
+    "r4_fixed_code_max_abs": 0.0,
+    "seconds": 5.010503327008337,
+    "source": "E10 reused: same feature, same master, new salt, 10000; fixed code 10000; wrong key 10000"
+  },
+  "r2_different_master_success": 10000,
+  "r2_max_abs": 0.0,
+  "r2_unique_control_codes": 9312,
+  "r3_different_feature_success": 10000,
+  "r3_unique_control_codes": 9258,
+  "wrong_key_accepts_from_e10": 0,
+  "upper_95_rule_of_three": 0.0003,
+  "note": "zero accepts are an observation on 10000 trials, not a proof"
+}

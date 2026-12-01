@@ -1,0 +1,105 @@
+% Verified K1+V3 numbers only. External anonymizers are not in these tables.
+\documentclass[11pt]{article}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\begin{document}
+
+\begin{table}[t]
+\centering
+\caption{CP-RFA on four datasets under protocol cprfa-k1v3-1. LFW is an identity-level mean over 200 identities. The other rows are image-level means over images that completed detection. Failed images are excluded and are not scored as similarity 0.}
+\label{tab:four-datasets}
+\scriptsize
+\begin{tabular}{lrrrrrr}
+\toprule
+Dataset & Done & Planned & Anon.\ ArcFace & Rec0 PSNR & Rec PSNR & Rec ArcFace \\
+\midrule
+LFW & 400 & 400 & 0.147 & 29.06 & 39.25 & 0.952 \\
+CASIA-WebFace & 996 & 1000 & 0.131 & 29.09 & 38.00 & 0.939 \\
+CelebA-HQ & 916 & 1000 & 0.110 & 28.21 & 34.23 & 0.933 \\
+FFHQ & 852 & 1000 & 0.130 & 28.01 & 34.04 & 0.929 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Auxiliary storage at a 24\,KiB budget on 40 LFW identities (80 images). Means are identity-level. JPEG and WebP encrypt the private original and are not anonymizers. Their byte counts include a 44-byte AEAD header and not a freshly serialized binding record.}
+\label{tab:storage-24}
+\scriptsize
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Bytes & PSNR & SSIM & LPIPS & ArcFace \\
+\midrule
+CP-RFA, frozen 64 grid & 21522 & 38.81 & 0.974 & 0.037 & 0.945 \\
+AES-GCM JPEG original & 15957 & 47.79 & 0.993 & 0.002 & 1.000 \\
+AES-GCM WebP original & 9878 & 45.48 & 0.989 & 0.007 & 0.999 \\
+Residual on anonymous image & 14148 & 39.80 & 0.980 & 0.025 & 0.917 \\
+Residual on initial recovery & 16371 & 38.81 & 0.974 & 0.037 & 0.945 \\
+Identity feature only & 2223 & 28.77 & 0.923 & 0.083 & 0.761 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Sidecar grid on the same 80 images. Bytes are the sidecar payload only. The deployed grid remains 64.}
+\label{tab:sidecar-grid}
+\scriptsize
+\begin{tabular}{rrrrr}
+\toprule
+Grid & Bytes & PSNR & ArcFace & FaceNet \\
+\midrule
+0 & 0 & 28.77 & 0.761 & 0.843 \\
+16 & 2584 & 30.13 & 0.765 & 0.853 \\
+32 & 4888 & 33.41 & 0.830 & 0.907 \\
+48 & 8728 & 36.38 & 0.900 & 0.953 \\
+64 & 14104 & 38.81 & 0.945 & 0.977 \\
+96 & 29464 & 42.53 & 0.984 & 0.992 \\
+128 & 50968 & 44.48 & 0.991 & 0.996 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Cross-photo identification. The gallery is photograph 0 and the query is photograph 1 (200 identities). Chance rank-1 is 0.005.}
+\label{tab:cross-photo}
+\scriptsize
+\begin{tabular}{llrrrr}
+\toprule
+Query & Recognizer & Rank-1 & AUC & EER & TAR@1\% FAR \\
+\midrule
+Anonymous & ArcFace & 0.035 & 0.691 & 0.370 & 0.100 \\
+Anonymous & FaceNet & 0.045 & 0.785 & 0.280 & 0.085 \\
+Anonymous & Engine & 0.110 & 0.700 & 0.345 & 0.145 \\
+Initial recovery & Engine & 0.895 & 0.964 & 0.075 & 0.905 \\
+Full recovery & ArcFace & 0.930 & 0.981 & 0.050 & 0.950 \\
+Full recovery & FaceNet & 0.930 & 0.976 & 0.045 & 0.930 \\
+Anonymous to anonymous & ArcFace & 0.065 & 0.677 & 0.370 & 0.060 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Controlled rejection before the generator. A repeated valid token is allowed.}
+\label{tab:security}
+\scriptsize
+\begin{tabular}{lrrr}
+\toprule
+Case & Trials & Accepted & Stage \\
+\midrule
+Correct replay & 400 & 400 & allowed \\
+Wrong image & 400 & 0 & image digest \\
+Same identity, other photo & 200 & 0 & image digest \\
+Wrong key & 400 & 0 & AES-GCM \\
+Wrong token & 400 & 0 & context or GCM \\
+Wrong binding record & 400 & 0 & binding record \\
+Tampered digest or signature & 400 & 0 & signature \\
+Tampered tag or truncated token & 400 & 0 & AES-GCM \\
+Expired / revoked & 1 / 1 & 0 / 0 & expiry / revocation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

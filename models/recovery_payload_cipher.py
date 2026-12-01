@@ -8,11 +8,10 @@ from models.format_preserving_encryptor import FormatPreservingEncryptor
 
 
 class PayloadCipher:
-    """与 HSIO 同源的 Logistic 混沌流；错密码 → 解密乱码。"""
+    """与 FPE 同源的 Logistic 混沌流；错密码 → 解密乱码。"""
 
-    def __init__(self, fpe=None, init_seed=0):
-        self._fpe = fpe if fpe is not None else FormatPreservingEncryptor(
-            init_seed=init_seed)
+    def __init__(self):
+        self._fpe = FormatPreservingEncryptor()
         for p in self._fpe.parameters():
             p.requires_grad = False
 

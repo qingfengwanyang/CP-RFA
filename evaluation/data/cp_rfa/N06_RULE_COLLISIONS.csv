@@ -1,0 +1,4 @@
+setting,n_observations,n_images,n_identities,unique_control_codes,unique_rules,images_with_repeated_code_across_5,diagnostic_only
+different_master,400,80,40,400,400,0,0
+fixed_code_diagnostic,400,80,40,1,1,80,1
+same_master_new_salt,400,80,40,400,400,0,0
